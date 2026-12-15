@@ -30,12 +30,12 @@ export class LinkTextSuggest extends EditorSuggest<string> {
 	}
 
 	getSuggestions(context: EditorSuggestContext): string[] {
-		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-		let noteName = this.suggestContext.linkData!.type == LinkTypes.Markdown ? 
-		// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-			getFileName(decodeURI(this.suggestContext.linkData!.destination!.content))
-			// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-			:getFileName(this.suggestContext.linkData!.destination!.content);
+		if (!this.suggestContext.linkData?.destination) {
+			return [];
+		}
+		let noteName = this.suggestContext.linkData.type == LinkTypes.Markdown ?
+			getFileName(decodeURI(this.suggestContext.linkData.destination.content))
+			: getFileName(this.suggestContext.linkData.destination.content);
 		noteName = noteName.substring(0, noteName.indexOf('#'));
 
 		return [
@@ -61,12 +61,15 @@ export class LinkTextSuggest extends EditorSuggest<string> {
 		const linkData = this.suggestContext.linkData;
 		if (linkData?.type == LinkTypes.Wiki) {
 			const editor = this.context.editor;
-			// eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-			let textStartOffset = linkData.position.start + linkData.destination!.position.end;
-			if(linkData.text?.content){
-				editor.replaceRange("|" + suggestion, editor?.offsetToPos(textStartOffset), 
+			//TODO: check condition
+			if (!linkData.destination?.position) {
+				return;
+			}
+			let textStartOffset = linkData.position.start + linkData.destination.position.end;
+			if (linkData.text?.content) {
+				editor.replaceRange("|" + suggestion, editor?.offsetToPos(textStartOffset),
 					editor?.offsetToPos(textStartOffset + linkData.text?.content.length + 1));
-			} else{
+			} else {
 				editor.replaceRange("|" + suggestion, editor?.offsetToPos(textStartOffset));
 			}
 			textStartOffset++;
@@ -74,18 +77,18 @@ export class LinkTextSuggest extends EditorSuggest<string> {
 			this.suggestContext.clearLinkData();
 
 
-		} else if (linkData?.type == LinkTypes.Markdown){
+		} else if (linkData?.type == LinkTypes.Markdown) {
 			const editor = this.context.editor;
 			const textStartOffset = linkData?.position.start + 1;
 
-			if(linkData.text?.content){
-				editor.replaceRange(suggestion, editor?.offsetToPos(textStartOffset), 
+			if (linkData.text?.content) {
+				editor.replaceRange(suggestion, editor?.offsetToPos(textStartOffset),
 					editor?.offsetToPos(textStartOffset + linkData.text?.content.length));
-			} else{
+			} else {
 				editor.replaceRange(suggestion, editor?.offsetToPos(textStartOffset));
 			}
 			editor.setSelection(editor.offsetToPos(textStartOffset), editor.offsetToPos(textStartOffset + suggestion.length));
-			
+
 			this.suggestContext.clearLinkData();
 		}
 	}

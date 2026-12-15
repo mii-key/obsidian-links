@@ -250,7 +250,6 @@ export function findHtmlLink(text: string, startPos: number, endPos: number): Li
 
     while ((match = htmlLinkRegEx.exec(text))) {
         if (startPos >= match.index && endPos <= htmlLinkRegEx.lastIndex) {
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
             const [raw, url, text] = match;
             const linkData = new LinkData(LinkTypes.Html, raw, new Position(match.index, htmlLinkRegEx.lastIndex));
             if (url) {
@@ -301,8 +300,6 @@ export interface RemoveLinksFromHeadingsOptions {
 //TODO: refactor
 //TODO: fix - works only for 1 link in a heading
 export function removeLinksFromHeadings(text: string, options: RemoveLinksFromHeadingsOptions): string {
-    // eslint-disable-next-line no-useless-escape
-
     const result = text.replace(headingWithLinksRegEx, (match, start, rawMdLink, mdText, mdUrl, rawWikiLink, wkLink, wkText, rawHtmlLink, htmlText, end, offset) => {
         let linkText;
         if (rawMdLink) {
@@ -348,8 +345,6 @@ export function HasLinks(text: string): boolean {
 
 //TODO: refactor
 export function removeLinks(text: string): string {
-    // eslint-disable-next-line no-useless-escape
-
     const result = text.replace(new RegExp(textWithLinksRegEx.source, 'gm'), (match, rawMdLink, mdText, mdUrl, rawWikiLink, wkLink, wkText, rawHtmlLink, htmlUrl, htmlText, offset) => {
         let linkText;
         if (rawMdLink) {
@@ -470,9 +465,10 @@ export function findLinks(text: string, type?: LinkTypes, start?: number, end?: 
     let linkType = type ? type : LinkTypes.All;
 
     while ((match = linksRegex.exec(text))) {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const [rawMatch, mdLinkEmbeded, mdLinkText, mdLinkDestination,
-            wikiLinkEmbeded, wikiLinkDestination, wikiLinkTextRaw, wikiLinkText,
+            wikiLinkEmbeded, wikiLinkDestination,
+            //wikiLinkTextRaw
+            , wikiLinkText,
             autoLinkUrlDestination, autoLinkMailDestination,
             htmlLinkDestination, htmlLinkText,
             plainUrl] = match;
@@ -589,8 +585,9 @@ export function findCodeBlocks(text: string, start?: number, end?: number): Arra
     let endOffset = end ? end : text.length;
 
     while ((match = codeBlockRegex.exec(text))) {
-        // eslint-disable-next-line @typescript-eslint/no-unused-vars
-        const [rawMatch, firstLine, header, content, lastLine] = match;
+        const [rawMatch
+            //firstLine, header, content, lastLine
+        ] = match;
 
         if (startOffset == endOffset) {
             if (!(startOffset >= match.index && startOffset <= (match.index + rawMatch.length))) {

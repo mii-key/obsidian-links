@@ -14,7 +14,7 @@ class Suggest<T> {
   private selectedItem: number
   private containerEl: HTMLElement
 
-  constructor (
+  constructor(
     owner: ISuggestOwner<T>,
     containerEl: HTMLElement,
     scope: Scope
@@ -55,7 +55,7 @@ class Suggest<T> {
     })
   }
 
-  onSuggestionClick (event: MouseEvent, el: HTMLDivElement): void {
+  onSuggestionClick(event: MouseEvent, el: HTMLDivElement): void {
     event.preventDefault()
 
     const item = this.suggestions.indexOf(el)
@@ -63,12 +63,12 @@ class Suggest<T> {
     this.useSelectedItem(event)
   }
 
-  onSuggestionMouseover (_event: MouseEvent, el: HTMLDivElement): void {
+  onSuggestionMouseover(_event: MouseEvent, el: HTMLDivElement): void {
     const item = this.suggestions.indexOf(el)
     this.setSelectedItem(item, false)
   }
 
-  setSuggestions (values: T[]) {
+  setSuggestions(values: T[]) {
     this.containerEl.empty()
     const suggestionEls: HTMLDivElement[] = []
 
@@ -83,14 +83,14 @@ class Suggest<T> {
     this.setSelectedItem(0, false)
   }
 
-  useSelectedItem (event: MouseEvent | KeyboardEvent) {
+  useSelectedItem(event: MouseEvent | KeyboardEvent) {
     const currentValue = this.values[this.selectedItem]
     if (currentValue) {
       this.owner.selectSuggestion(currentValue, event)
     }
   }
 
-  setSelectedItem (selectedIndex: number, scrollIntoView: boolean) {
+  setSelectedItem(selectedIndex: number, scrollIntoView: boolean) {
     const normalizedIndex = wrapAround(
       selectedIndex,
       this.suggestions.length
@@ -117,7 +117,7 @@ export abstract class TextInputSuggest<T> implements ISuggestOwner<T> {
   private readonly suggestEl: HTMLElement
   private suggest: Suggest<T>
 
-  constructor (inputEl: HTMLInputElement | HTMLTextAreaElement) {
+  constructor(inputEl: HTMLInputElement | HTMLTextAreaElement) {
     this.inputEl = inputEl
     this.scope = new Scope()
 
@@ -139,7 +139,7 @@ export abstract class TextInputSuggest<T> implements ISuggestOwner<T> {
     )
   }
 
-  onInputChanged (): void {
+  onInputChanged(): void {
     const inputStr = this.inputEl.value
     const suggestions = this.getSuggestions(inputStr)
 
@@ -157,8 +157,7 @@ export abstract class TextInputSuggest<T> implements ISuggestOwner<T> {
     }
   }
 
-  open (container: HTMLElement, inputEl: HTMLElement): void {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  open(container: HTMLElement, inputEl: HTMLElement): void {
     app.keymap.pushScope(this.scope)
 
     container.appendChild(this.suggestEl)
@@ -168,7 +167,7 @@ export abstract class TextInputSuggest<T> implements ISuggestOwner<T> {
         {
           name: 'sameWidth',
           enabled: true,
-          fn: ({state, instance}) => {
+          fn: ({ state, instance }) => {
             // Note: positioning needs to be calculated twice -
             // first pass - positioning it according to the width of the popper
             // second pass - position it with the width bound to the reference element
@@ -187,7 +186,7 @@ export abstract class TextInputSuggest<T> implements ISuggestOwner<T> {
     })
   }
 
-  close (): void {
+  close(): void {
     app.keymap.popScope(this.scope)
 
     this.suggest.setSuggestions([])
@@ -195,9 +194,9 @@ export abstract class TextInputSuggest<T> implements ISuggestOwner<T> {
     this.suggestEl.detach()
   }
 
-  abstract getSuggestions (inputStr: string): T[];
+  abstract getSuggestions(inputStr: string): T[];
 
-  abstract renderSuggestion (item: T, el: HTMLElement): void;
+  abstract renderSuggestion(item: T, el: HTMLElement): void;
 
-  abstract selectSuggestion (item: T): void;
+  abstract selectSuggestion(item: T): void;
 }
