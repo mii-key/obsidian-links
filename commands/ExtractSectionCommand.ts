@@ -42,8 +42,8 @@ export class ExtractSectionCommand extends CommandBase {
 		const cursorOffset = editor.posToOffset(editor.getCursor('from'));
 		blockStart = blockEnd = cursorOffset;
 		let headerLevel = 1;
-		// eslint-disable-next-line no-constant-condition
-		while (true) {
+		//TODO: check logic in while()
+		while (blockStart >= 0) {
 			blockStart = text.lastIndexOf('# ', blockStart);
 			if (blockStart < 0) {
 				blockStart = 0;
