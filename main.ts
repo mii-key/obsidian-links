@@ -1,4 +1,4 @@
-import { App, Editor, MarkdownFileInfo, MarkdownView, Notice, Plugin, PluginManifest, TAbstractFile, htmlToMarkdown, requestUrl, moment, RequestUrlParam, RequestUrlResponsePromise } from 'obsidian';
+import { App, Editor, MarkdownFileInfo, MarkdownView, Notice, Plugin, PluginManifest, TAbstractFile, htmlToMarkdown, requestUrl, moment as _moment, RequestUrlParam, RequestUrlResponsePromise } from 'obsidian';
 import { replaceAllHtmlLinks, LinkData, replaceMarkdownTarget, removeExtension, InternalWikilinkWithoutTextAction, findLinks, LinkTypes, getFileName } from './utils';
 import { LinkTextSuggest } from 'suggesters/LinkTextSuggest';
 import { ILinkTextSuggestContext } from 'suggesters/ILinkTextSuggestContext';
@@ -9,6 +9,8 @@ import { ObsidianLinksSettingTab } from 'ObsidianLinksSettingTab';
 import { getContextMenuCommands, getPaletteCommands } from 'commands/Commands';
 import { UiFactory } from 'ui/UiFactory';
 // import { MarkLinkState } from 'extensions/markLinkState';
+
+const moment = _moment as unknown as typeof import('moment');
 
 export default class ObsidianLinksPlugin extends Plugin {
 	settings: IObsidianLinksSettings;
@@ -53,16 +55,14 @@ export default class ObsidianLinksPlugin extends Plugin {
 	}
 
 	measurePerformance(func: () => void): number {
-		// @ts-ignore
 		const start = moment();
 		try {
 			func();
 		}
 		finally {
-			// @ts-ignore
-			// eslint-disable-next-line no-unsafe-finally
-			return moment().diff(start);
+			//
 		}
+		return moment().diff(start);
 	}
 
 
